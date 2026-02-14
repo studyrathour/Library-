@@ -10,8 +10,8 @@ public class Main {
 
     public static void main(String[] args) {
         Javalin app = Javalin.create(config -> {
-            // Serve static files from src/main/resources/public
-            config.staticFiles.add("/public", Location.CLASSPATH);
+            // Serve static files from the ./public directory in the project root
+            config.staticFiles.add("./public", Location.EXTERNAL);
         }).start(7000);
 
         app.get("/api/books", ctx -> {
